@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AGRIX — Ekosistem Pertanian Cerdas Nasional</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ======================= TOP BAR ======================= -->
+<header class="topbar" id="topbar">
+  <div class="topbar-left">
+    <span class="logo-mark">AG<span class="logo-mark-accent">▣</span>X</span>
+    <span class="logo-sub">Ekosistem Pertanian Cerdas Nasional</span>
+  </div>
+  <div class="topbar-right">
+    <div class="role-pill" id="roleIndicator" hidden>
+      <span class="role-dot" id="roleDot"></span>
+      <span id="roleLabel">—</span>
+    </div>
+    <button class="btn-ghost" id="btnChangeRole" hidden>Ganti Peran</button>
+  </div>
+</header>
+
+<!-- ======================= LANDING / ROLE SELECTOR ======================= -->
+<main id="landing" class="landing">
+  <section class="hero">
+    <p class="eyebrow">Aksi Nyata SDG &mdash; Ketahanan Pangan &amp; Perubahan Iklim</p>
+    <h1 class="hero-title">Satu data lahan.<br>Empat cara melihatnya.</h1>
+    <p class="hero-desc">AGRIX bukan aplikasi untuk satu jenis pengguna &mdash; AGRIX adalah infrastruktur data yang menghubungkan petani, penyuluh, pemerintah, dan peneliti di atas satu sumber kebenaran yang sama: kondisi lahan secara <em>real-time</em>.</p>
+
+    <div class="flow-strip" aria-hidden="true">
+      <span>Sensor IoT</span><span class="flow-arrow">→</span>
+      <span>Satelit &amp; BMKG</span><span class="flow-arrow">→</span>
+      <span>Cloud AGRIX</span><span class="flow-arrow">→</span>
+      <span>AI Decision Engine</span>
+    </div>
+  </section>
+
+  <section class="role-grid" aria-label="Pilih peran untuk masuk dashboard">
+    <button class="role-card" data-role="petani">
+      <span class="role-card-icon">🌾</span>
+      <span class="role-card-name">Petani</span>
+      <span class="role-card-desc">Lahan saya, rekomendasi harian, peringatan dini.</span>
+      <span class="role-card-cta">Masuk sebagai Petani →</span>
+    </button>
+    <button class="role-card" data-role="penyuluh">
+      <span class="role-card-icon">🧑‍🌾</span>
+      <span class="role-card-name">Penyuluh Pertanian</span>
+      <span class="role-card-desc">Pantau lahan binaan &amp; prioritas pendampingan.</span>
+      <span class="role-card-cta">Masuk sebagai Penyuluh →</span>
+    </button>
+    <button class="role-card" data-role="pemerintah">
+      <span class="role-card-icon">🏛️</span>
+      <span class="role-card-name">Pemerintah / Dinas</span>
+      <span class="role-card-desc">Ketahanan pangan &amp; risiko iklim tingkat wilayah.</span>
+      <span class="role-card-cta">Masuk sebagai Pemerintah →</span>
+    </button>
+    <button class="role-card" data-role="peneliti">
+      <span class="role-card-icon">🔬</span>
+      <span class="role-card-name">Peneliti / Akademisi</span>
+      <span class="role-card-desc">Data mentah, tren historis, ekspor dataset.</span>
+      <span class="role-card-cta">Masuk sebagai Peneliti →</span>
+    </button>
+  </section>
+
+  <p class="landing-footnote">Prototype esai &mdash; AGRIX: Ekosistem Pertanian Cerdas Nasional berbasis AI, Digital Twin, dan Climate Intelligence.</p>
+</main>
+
+<!-- ======================= DASHBOARD PETANI ======================= -->
+<section class="dashboard" id="dash-petani" hidden>
+  <div class="dash-head">
+    <div>
+      <h2>Lahan Saya</h2>
+      <p class="dash-sub">Pantau kondisi lahan dan simulasikan skenario cuaca sebelum bertindak.</p>
+    </div>
+    <select class="lahan-select" id="petaniLahanSelect"></select>
+  </div>
+
+  <div class="grid grid-3">
+    <article class="card twin-card">
+      <h3 class="card-title">Digital Twin &mdash; <span id="petaniLahanNama">—</span></h3>
+      <div class="twin-visual" id="petaniTwinVisual" aria-hidden="true"></div>
+      <div class="sensor-grid" id="petaniSensorGrid"></div>
+    </article>
+
+    <article class="card">
+      <h3 class="card-title">Simulasi Skenario Cuaca</h3>
+      <p class="card-hint">Pilih skenario untuk melihat proyeksi dampak ke lahan ini.</p>
+      <div class="scenario-buttons" id="scenarioButtons">
+        <button class="chip" data-scenario="normal">Normal</button>
+        <button class="chip" data-scenario="hujan">Hujan Lebat</button>
+        <button class="chip" data-scenario="kering">Kekeringan</button>
+      </div>
+      <div class="scenario-result" id="scenarioResult">
+        <p class="muted">Pilih skenario di atas untuk menjalankan simulasi Digital Twin.</p>
+      </div>
+    </article>
+
+    <article class="card">
+      <h3 class="card-title">Skor Karbon Lahan</h3>
+      <div class="gauge-wrap">
+        <div class="gauge" id="petaniCarbonGauge">
+          <span class="gauge-value" id="petaniCarbonValue">—</span>
+        </div>
+      </div>
+      <p class="card-hint" id="petaniCarbonTip">—</p>
+    </article>
+  </div>
+
+  <div class="grid grid-2">
+    <article class="card recommendation-card">
+      <div class="card-title-row">
+        <h3 class="card-title">Rekomendasi AI Hari Ini</h3>
+        <span class="badge badge-ai">AI Decision Engine</span>
+      </div>
+      <p class="recommendation-main" id="petaniRecoMain">—</p>
+      <ul class="reason-list" id="petaniRecoReasons"></ul>
+    </article>
+
+    <article class="card warning-card" id="petaniWarningCard">
+      <div class="card-title-row">
+        <h3 class="card-title">Peringatan Dini</h3>
+        <span class="badge badge-warning">Early Warning</span>
+      </div>
+      <p class="warning-text" id="petaniWarningText">—</p>
+    </article>
+  </div>
+</section>
+
+<!-- ======================= DASHBOARD PENYULUH ======================= -->
+<section class="dashboard" id="dash-penyuluh" hidden>
+  <div class="dash-head">
+    <div>
+      <h2>Lahan Binaan</h2>
+      <p class="dash-sub">Status seluruh lahan di kelompok tani yang Anda dampingi.</p>
+    </div>
+  </div>
+
+  <div class="binaan-grid" id="binaanGrid"></div>
+
+  <div class="grid grid-2">
+    <article class="card">
+      <div class="card-title-row">
+        <h3 class="card-title">Prioritas Pendampingan Minggu Ini</h3>
+        <span class="badge badge-warning">3 Lahan</span>
+      </div>
+      <ol class="priority-list" id="priorityList"></ol>
+    </article>
+
+    <article class="card">
+      <h3 class="card-title">Knowledge Center</h3>
+      <div class="knowledge-list" id="knowledgeList"></div>
+    </article>
+  </div>
+</section>
+
+<!-- ======================= DASHBOARD PEMERINTAH ======================= -->
+<section class="dashboard" id="dash-pemerintah" hidden>
+  <div class="dash-head">
+    <div>
+      <h2>Ringkasan Wilayah</h2>
+      <p class="dash-sub">Ketahanan pangan dan risiko iklim tingkat provinsi/kabupaten.</p>
+    </div>
+  </div>
+
+  <div class="grid grid-3 metric-row" id="govMetricRow"></div>
+
+  <div class="grid grid-2">
+    <article class="card">
+      <h3 class="card-title">Peta Agregat Produktivitas</h3>
+      <div class="heatmap" id="heatmap"></div>
+      <div class="heatmap-legend">
+        <span><i class="dot dot-low"></i> Rendah</span>
+        <span><i class="dot dot-mid"></i> Sedang</span>
+        <span><i class="dot dot-high"></i> Tinggi</span>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-title-row">
+        <h3 class="card-title">Insight Rekomendasi Kebijakan</h3>
+        <span class="badge badge-ai">AI Decision Engine</span>
+      </div>
+      <ul class="reason-list" id="policyInsightList"></ul>
+    </article>
+  </div>
+</section>
+
+<!-- ======================= DASHBOARD PENELITI ======================= -->
+<section class="dashboard" id="dash-peneliti" hidden>
+  <div class="dash-head">
+    <div>
+      <h2>Pusat Data AGRIX</h2>
+      <p class="dash-sub">Data mentah dan tren historis untuk keperluan riset.</p>
+    </div>
+    <button class="btn-primary" id="btnExport">Export ke CSV</button>
+  </div>
+
+  <div class="grid grid-2">
+    <article class="card">
+      <h3 class="card-title">Tren Curah Hujan vs Hasil Panen (6 Bulan)</h3>
+      <svg class="trend-chart" id="trendChart" viewBox="0 0 480 220" preserveAspectRatio="none"></svg>
+    </article>
+
+    <article class="card">
+      <h3 class="card-title">Data Mentah Sensor &amp; Pasar</h3>
+      <div class="table-wrap">
+        <table class="data-table" id="rawTable"></table>
+      </div>
+    </article>
+  </div>
+</section>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
